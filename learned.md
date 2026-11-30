@@ -49,6 +49,6 @@ map method return a new array. When a task says to modify the array, use Loop or
 
 Search API
 
-- Debounce make the server delay an amount of time after user has finished typing(the action) to start the search/fetching...
+- Debounce waits until the user stop typing for a set time before running the function, so one search sends one request rather than one per letter.
 - timer is declared outside the function that runs on every keystroke, so the keystroke share one memory slot (using a same timer), and each one can cancel the one before it.
-- the 404 from the search API means "no matches", not "something broke". I return [] for it and show "No characters found" and the error message for real failure (network, 505). I check status === 404 before !response.ok, because !response.ok would also catch 404.
+- the 404 from the search API means "no matches", not "something broke". I return [] for it and show "No characters found" and the error message for real failure (network, 500). I check status === 404 before !response.ok, because !response.ok would also catch 404.
