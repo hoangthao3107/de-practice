@@ -27,3 +27,22 @@ Change to checkbox input to toggle design.
 Learn the box-shadow concept in css
 Margin-top (auto) to keep the button at the bottom of the container
 Use :not and :first-child concept to add left border
+
+CLOSURE
+Closure is a function that can access outer variables. All javascripts functions is closure.
+
+Make Counter exercise:
+Why MakeCounter still remembers its numbers?
+
+- When the function is called, it created a notebook to save the current number.
+- The inner function is created inside it, and it carries a link to the notebook
+- Even after the makeCounter finishes, the inner function keeps that link, so 'count' stay alive and the function can read and update it each time it is called. the notebook stays alive after makeCounter finishes since the inner function still pointing to it.
+
+PARALLEL REQUEST
+Parallel request is much faster than calling the request one after another, especially on slow network (try it by go to network tab in dev console, enable the "Disable caching" and change No throlling to slow 4g)
+
+Fetching API
+fetch only reject on network errors. For 404 and 500 I must check response.ok and throw error myself.
+
+Loop
+map method return a new array. When a task says to modify the array, use Loop or forEach. In real app code, we usually return a new data.

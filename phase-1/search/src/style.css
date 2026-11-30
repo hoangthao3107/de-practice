@@ -1,0 +1,202 @@
+:root {
+  --text-primary: #1c1c1c;
+  --text-secondary: #484848;
+  --text-primary-inverse: #ffffff;
+  --bg: #fff;
+  --bg-secondary: #eeeeee;
+  --border: #e5e4e7;
+  --radius-rounded: 999px;
+  --radius-4: 16px;
+  --icon-size: 16px;
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --text-size-lg: 1.25rem;
+  --text-size-md: 1rem;
+  --text-size-sm: 0.875rem;
+  --text-size-xs: 0.75rem;
+
+  --text-weight-light: 300;
+  --text-weight-normal: 400;
+  --text-weight-medium: 500;
+  --text-weight-heavyL: 650;
+  --space-10: 40px;
+  --space-8: 32px;
+  --space-6: 24px;
+  --space-5: 20px;
+  --space-4: 16px;
+  --space-3: 12px;
+  --space-2: 8px;
+  --space-1: 4px;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  background-color: var(--color-bg-primary);
+  font-size: var(--text-size-md);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  padding: 0 var(--space-6);
+  margin: 0 auto;
+  gap: var(--space-10);
+}
+
+.hero {
+  background-image: url("./assets/gradient-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: var(--space-6);
+  border-radius: var(--radius-4);
+  padding: 80px 24px 100px;
+  text-align: center;
+  color: var(--text-primary-inverse);
+}
+
+.search-input-container {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  width: 560px;
+  display: flex;
+  gap: var(--space-3);
+  margin: -64px auto 0;
+  background: var(--bg);
+  border-radius: var(--radius-rounded);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.1);
+  padding: 4px;
+}
+.search-input-container input {
+  border: none;
+  outline: none;
+  background: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-input-container:focus-within {
+  outline: 2px solid hsl(208, 81%, 44%);
+  outline-offset: 0px;
+}
+
+.search-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-rounded);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background-color: hsl(140, 60%, 53%);
+  color: var(--text-primary-inverse);
+}
+
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.section-label {
+  font-size: var(--text-size-md);
+  font-weight: var(--text-weight-normal);
+  color: var(--text-secondary);
+}
+
+.suggested-keyword {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.keyword-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-rounded);
+  border: 1px solid var(--border);
+  font-size: var(--text-size-sm);
+  font-weight: var(--text-weight-medium);
+}
+
+.recommended-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.job-list-container {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.job-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--space-3);
+  border: 1px solid var(--border);
+}
+
+.job-item .tag {
+  align-self: flex-start;
+}
+
+.job-heading-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.job-item h3 {
+  font-size: var(--text-size-md);
+}
+
+.job-item p {
+  font-size: var(--text-size-sm);
+  color: var(--text-secondary);
+}
+
+.job-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-rounded);
+  background-color: var(--bg-secondary);
+}
+
+.job-logo img {
+  width: 24px;
+  height: 24px;
+}
