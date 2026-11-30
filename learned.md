@@ -41,8 +41,14 @@ Why MakeCounter still remembers its numbers?
 PARALLEL REQUEST
 Parallel request is much faster than calling the request one after another, especially on slow network (try it by go to network tab in dev console, enable the "Disable caching" and change No throlling to slow 4g)
 
-Fetching API
+Fetching API  
 fetch only reject on network errors. For 404 and 500 I must check response.ok and throw error myself.
 
 Loop
 map method return a new array. When a task says to modify the array, use Loop or forEach. In real app code, we usually return a new data.
+
+Search API
+
+- Debounce make the server delay an amount of time after user has finished typing(the action) to start the search/fetching...
+- timer is declared outside the function that runs on every keystroke, so the keystroke share one memory slot (using a same timer), and each one can cancel the one before it.
+- the 404 from the search API means "no matches", not "something broke". I return [] for it and show "No characters found" and the error message for real failure (network, 505). I check status === 404 before !response.ok, because !response.ok would also catch 404.
