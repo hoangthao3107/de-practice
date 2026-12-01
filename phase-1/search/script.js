@@ -7,7 +7,6 @@ const resultsEl = document.querySelector("#results");
 
 let currentController;
 const DEBOUNCE_MS = 300;
-const API_URL = "https://rickandmortyapi.com/api/character/?name=";
 
 async function handleInput(event) {
   try {

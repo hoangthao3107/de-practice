@@ -1,3 +1,5 @@
+const API_URL = "https://rickandmortyapi.com/api/character/?name=";
+
 export async function searchCharacters(name, signal) {
   const response = await fetch(`${API_URL}${encodeURIComponent(name)}`, {
     signal,
