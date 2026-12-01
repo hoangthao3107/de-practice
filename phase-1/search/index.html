@@ -41,13 +41,17 @@
             </g>
           </svg>
         </div>
-        <input id="search" type="text" placeholder="Search characters..." />
+        <input
+          id="search"
+          aria-label="search"
+          type="text"
+          placeholder="Search characters..."
+        />
       </div>
       <section class="search-result">
-        <p id="status"></p>
+        <p id="status" aria-live="polite"></p>
         <ul id="results"></ul>
       </section>
-      <script type="module" src="script.js"></script>
       <section class="suggested-keyword">
         <p class="section-label">Suggested job searches</p>
         <div class="keyword-container">
@@ -254,5 +258,6 @@
         </div>
       </section>
     </main>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
