@@ -2,18 +2,24 @@ const input = document.querySelector("#search");
 const status = document.querySelector("#status");
 const results = document.querySelector("#results");
 
+let currentController;
+
 async function handleInput(event) {
   try {
     const text = event.target.value.trim();
     if (text === "") {
       setStatus("");
       render([]);
+      currentController?.abort();
       return;
     }
 
     setStatus("Loading...");
 
-    const characters = await searchCharacters(text);
+    currentController?.abort();
+    currentController = new AbortController();
+
+    const characters = await searchCharacters(text, currentController.signal);
     if (characters.length === 0) {
       setStatus("No characters found");
     } else {
@@ -22,6 +28,9 @@ async function handleInput(event) {
 
     render(characters);
   } catch (error) {
+    if (error.name === "AbortError") {
+      return;
+    }
     setStatus("Something went wrong");
     console.error(error);
   }
@@ -44,9 +53,10 @@ function setStatus(message) {
 
 input.addEventListener("input", debounce(handleInput, 300));
 
-async function searchCharacters(name) {
+async function searchCharacters(name, signal) {
   const response = await fetch(
     `https://rickandmortyapi.com/api/character/?name=${encodeURIComponent(name)}`,
+    { signal },
   );
 
   if (response.status === 404) {
